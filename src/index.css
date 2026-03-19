@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-novartis-blue: #004185;
+  --color-novartis-blue-text: #004185;
+  --color-novartis-bg: #F0F0F0;
+  --color-novartis-card-bg: #FFFFFF;
+  
+  --color-tech-deep: #004185;
+  --color-tech-accent: #D9D9D9;
+  --color-tech-border: rgba(0, 65, 133, 0.1);
+  
+  --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-novartis-bg text-slate-900 antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-medium tracking-tight text-slate-900;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-2xl border border-black/5 shadow-sm rounded-2xl;
+  }
+  
+  .tech-card {
+    @apply bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden transition-all duration-300 hover:shadow-md;
+  }
+
+  .glow-card {
+    @apply bg-white rounded-2xl border border-black/5 shadow-sm transition-all duration-300;
+  }
+
+  .premium-btn {
+    @apply relative overflow-hidden bg-[var(--color-novartis-blue)] text-white px-8 py-3.5 rounded-full font-medium text-sm transition-all active:scale-95 disabled:opacity-50 hover:bg-[#003366] hover:shadow-[0_0_15px_rgba(0,65,133,0.4)] hover:border-[var(--color-novartis-blue)] shadow-sm;
+  }
+
+  .novartis-btn-primary {
+    @apply relative overflow-hidden bg-[var(--color-novartis-blue)] text-white px-8 py-3.5 rounded-full font-medium text-sm transition-all active:scale-95 disabled:opacity-50 hover:bg-[#003366] hover:shadow-[0_0_15px_rgba(0,65,133,0.4)] shadow-sm;
+  }
+
+  .secondary-btn {
+    @apply bg-white text-[var(--color-novartis-blue)] border border-[var(--color-novartis-blue)] px-8 py-3.5 rounded-full font-medium text-sm hover:bg-[#F0F0F0] hover:shadow-[0_0_10px_rgba(0,65,133,0.2)] transition-all active:scale-95 shadow-sm;
+  }
+
+  .tech-input {
+    @apply w-full px-5 py-3.5 bg-white border border-[#D9D9D9] rounded-xl focus:outline-none focus:ring-2 focus:ring-[var(--color-novartis-blue)]/20 focus:border-[var(--color-novartis-blue)]/50 transition-all text-sm;
+  }
+
+  .tech-label {
+    @apply text-xs font-medium text-slate-500 mb-2 block;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-[0_0_12px_rgba(0,65,133,0.3)] hover:border-[var(--color-novartis-blue)]/50;
+  }
+
+  .chat-bubble-ai {
+    box-shadow: 0 0 0 1px rgba(0, 65, 133, 0.10), 0 18px 48px rgba(15, 23, 42, 0.10), inset 0 0 18px rgba(0, 65, 133, 0.06);
+  }
+
+  .shadow-floating-chat {
+    box-shadow: 0 0 28px rgba(38, 132, 255, 0.24), 0 0 56px rgba(0, 255, 224, 0.16);
+  }
+
+  .shadow-chat-chrome {
+    box-shadow: 0 0 26px rgba(38, 132, 255, 0.2), 0 0 48px rgba(0, 255, 224, 0.14);
+  }
+
+  .highlight-pulse {
+    animation: highlightPulse 2s ease-out;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes highlightPulse {
+  0% { background-color: rgba(0, 65, 133, 0.2); box-shadow: 0 0 0 4px rgba(0, 65, 133, 0.2); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 rgba(0, 65, 133, 0); }
+}
+
+@keyframes landingFloat {
+  0% { transform: translate3d(0, 0, 0); filter: blur(0px); }
+  50% { transform: translate3d(12px, -10px, 0); filter: blur(0.5px); }
+  100% { transform: translate3d(0, 0, 0); filter: blur(0px); }
+}
+
